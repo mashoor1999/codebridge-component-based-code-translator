@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeBridge - Component-Based Code Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <div class="page">
+        <header class="hero pro-hero">
+            <div>
+                <span class="badge">Component-Based Design Prototype</span>
+                <h1>CodeBridge</h1>
+                <p>
+                    A reusable component-based translator between C# and Python,
+                    designed using modular components, clear interfaces, and replaceable translation units.
+                </p>
+            </div>
+
+            <div class="hero-card">
+                <strong>Architecture Flow</strong>
+                <span>UI → Parser → Translator → Validator → Output</span>
+            </div>
+        </header>
+
+        <section class="quick-actions">
+            <button type="button" class="ghost-btn" onclick="loadCSharpSample()">Load C# Sample</button>
+            <button type="button" class="ghost-btn" onclick="loadPythonSample()">Load Python Sample</button>
+            <button type="button" class="ghost-btn" onclick="clearEditor()">Clear</button>
+            <button type="button" class="ghost-btn" onclick="copyOutput()">Copy Output</button>
+            <button type="button" class="ghost-btn" onclick="downloadOutput()">Download Output</button>
+        </section>
+
+        <form method="POST" class="workspace" id="translatorForm">
+            <section class="panel code-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Input Code</h2>
+                        <small>Paste your source code here</small>
+                    </div>
+
+                    <select name="direction" id="direction">
+                        <option value="csharp_to_python" {% if direction == 'csharp_to_python' %}selected{% endif %}>C# → Python</option>
+                        <option value="python_to_csharp" {% if direction == 'python_to_csharp' %}selected{% endif %}>Python → C#</option>
+                    </select>
+                </div>
+
+                <textarea id="input_code" name="input_code" placeholder='Example:
+int age = 25;
+if (age >= 18) {
+    Console.WriteLine("Adult");
+}'>{{ input_code }}</textarea>
+            </section>
+
+            <section class="panel code-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Output Code</h2>
+                        <small>Generated translated code</small>
+                    </div>
+
+                    <button type="submit" class="convert-btn">Convert Code</button>
+                </div>
+
+                <textarea id="output_code" readonly placeholder="The translated code will appear here...">{{ output_code }}</textarea>
+            </section>
+        </form>
+
+        {% if report %}
+        <section class="report">
+            <div class="report-card">
+                <h3>Translation Direction</h3>
+                <p>{{ report.direction }}</p>
+            </div>
+            <div class="report-card">
+                <h3>Input Lines</h3>
+                <p>{{ report.input_lines }}</p>
+            </div>
+            <div class="report-card">
+                <h3>Output Lines</h3>
+                <p>{{ report.output_lines }}</p>
+            </div>
+        </section>
+
+        <section class="details">
+            <div>
+                <h3>Converted Components</h3>
+                <ul>
+                    {% for item in report.converted_items %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div>
+                <h3>Warnings / Notes</h3>
+                <ul>
+                    {% for warning in report.warnings %}
+                    <li>{{ warning }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="component-section">
+            <div class="section-title">
+                <span class="badge">CBD View</span>
+                <h2>Component Pipeline</h2>
+                <p>This view shows how the tool is organized as reusable and replaceable software components.</p>
+            </div>
+
+            <div class="pipeline">
+                <div class="pipe-card">
+                    <span>01</span>
+                    <h3>Input Handler</h3>
+                    <p>Receives the source code and selected translation direction.</p>
+                </div>
+
+                <div class="pipe-card">
+                    <span>02</span>
+                    <h3>Parser Component</h3>
+                    <p>Identifies supported language constructs such as variables, conditions, loops, and output statements.</p>
+                </div>
+
+                <div class="pipe-card">
+                    <span>03</span>
+                    <h3>Translator Component</h3>
+                    <p>Applies conversion rules from C# to Python or from Python to C#.</p>
+                </div>
+
+                <div class="pipe-card">
+                    <span>04</span>
+                    <h3>Validator Component</h3>
+                    <p>Generates notes and warnings for unsupported or partially translated syntax.</p>
+                </div>
+
+                <div class="pipe-card">
+                    <span>05</span>
+                    <h3>Output Viewer</h3>
+                    <p>Displays the translated code and a report for evaluation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="scope-section">
+            <div class="scope-card">
+                <h3>Supported Translation Scope</h3>
+                <div class="chips">
+                    <span>Variables</span>
+                    <span>If / Else</span>
+                    <span>For Loops</span>
+                    <span>While Loops</span>
+                    <span>Functions</span>
+                    <span>Classes</span>
+                    <span>Console I/O</span>
+                    <span>Comments</span>
+                </div>
+            </div>
+
+            <div class="scope-card">
+                <h3>Research Value</h3>
+                <p>
+                    This prototype demonstrates how component-based design improves reusability,
+                    maintainability, separation of concerns, and future extensibility for code translation tools.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast">Done</div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
